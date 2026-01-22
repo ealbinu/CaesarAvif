@@ -16,9 +16,9 @@ CaesarAvif es una poderosa herramienta de escritorio diseñada para desarrollado
 
 | Versión | Arquitectura | Enlace de Descarga |
 | :--- | :--- | :--- |
-| **v0.1.0** | macOS (Apple Silicon M1/M2/M3) | [Descargar .DMG](https://github.com/fldsmdfr/CaesarAvif/releases/download/v0.1.0/caesaraviftauri_0.1.0_aarch64.dmg) |
-| **v0.1.0** | macOS (Intel) | *Próximamente* |
-| **v0.1.0** | Windows (x64) | *Próximamente* |
+| **v0.1.0** | macOS (Apple Silicon M1/M2/M3) | [Descargar .DMG](https://github.com/ealbinu/CaesarAvif/releases/download/v0.1.0/caesaraviftauri_0.1.0_aarch64.dmg) |
+| **v0.1.0** | macOS (Intel) | *Someday* |
+| **v0.1.0** | Windows (x64) | *Someday* |
 
 *Nota: Si descargas la versión de macOS, es posible que debas hacer clic derecho y seleccionar "Abrir" la primera vez debido a las políticas de seguridad de Apple (Gatekeeper).*
 
