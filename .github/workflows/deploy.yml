@@ -1,3 +1,4 @@
+# Workflow for deploying the CaesarAvif landing page to GitHub Pages
 name: Deploy to GitHub Pages
 
 on:
