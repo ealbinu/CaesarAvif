@@ -1,0 +1,48 @@
+[package]
+name = "caesaraviftauri"
+version = "0.1.0"
+description = "A Tauri App"
+authors = ["you"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "caesaraviftauri_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+image = { version = "0.25.6", features = ["jpeg", "png", "webp", "avif"] }
+# using avif-native for speed via libavif, or just "avif" (ravif). 
+# "avif-native" requires nasm/cmake? might be hard to build.
+# "avif" uses ravif which is pure rust (mostly).
+# Let's use "avif" first for simpler build.
+# Wait, "avif" feature in 0.24 uses ravif?
+# Let's try "avif" first.
+# avif feature in 0.24 might rely on different implementation. 
+# image 0.24 has "avif-native" or similar? 
+# "avif" feature in 0.24 uses ravif/avif-serialize?
+# Let's check docs or just use "default-features" and add "avif" if available.
+# Actually 0.24 supports "avif-native" (via libavif) or "avif" (via ravif).
+# Let's try 0.24.9 with "avif" feature.
+rayon = "1.11.0"
+walkdir = "2.5.0"
+tauri-plugin-dialog = "2"
+reqwest = { version = "0.12", features = ["json"] }
+base64 = "0.22"
+regex = "1.12.2"
+
+[profile.dev.package."*"]
+opt-level = 3
+# tauri-plugin-dialog = "2" # Removed incorrectly placed line
+

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CaesarAvif - Optimización de Imágenes con IA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --accent: #a855f7;
+            --accent-hover: #9333ea;
+            --text-main: #ffffff;
+            --text-dim: #a1a1aa;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Background */
+        .ambient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(168, 85, 247, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(147, 51, 234, 0.05) 0%, transparent 40%);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        nav {
+            padding: 2rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: -0.02em;
+        }
+
+        .logo img {
+            width: 32px;
+            height: 32px;
+        }
+
+        /* Hero Section */
+        header {
+            padding: 6rem 0 4rem;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to bottom, #fff 40%, rgba(255, 255, 255, 0.5));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.04em;
+        }
+
+        .hero-desc {
+            font-size: 1.25rem;
+            color: var(--text-dim);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background-color: var(--accent);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(168, 85, 247, 0.4);
+        }
+
+        /* App Showcase */
+        .showcase {
+            position: relative;
+            margin-top: 4rem;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+            background: var(--glass);
+        }
+
+        .showcase img {
+            width: 100%;
+            display: block;
+        }
+
+        /* Features */
+        .features {
+            padding: 8rem 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 2.5rem;
+            border-radius: 24px;
+            transition: border-color 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: rgba(168, 85, 247, 0.3);
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .feature-card p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+        }
+
+        /* Instructions */
+        .instructions {
+            padding-bottom: 8rem;
+        }
+
+        .instructions h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 4rem;
+            letter-spacing: -0.02em;
+        }
+
+        .step {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 6rem;
+        }
+
+        .step:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-num {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .step h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .step p {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+        }
+
+        footer {
+            padding: 4rem 0;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .step {
+                flex-direction: column !important;
+                gap: 1.5rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="ambient"></div>
+
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <img src="assets/icon.png" alt="CaesarAvif Logo">
+                CaesarAvif
+            </div>
+            <a href="https://github.com/fldsmdfr/CaesarAvif" class="text-dim"
+                style="text-decoration: none; font-size: 0.9rem; color: var(--text-dim);">GitHub</a>
+        </nav>
+
+        <header>
+            <h1>Imágenes más rápidas,<br>SEO más inteligente.</h1>
+            <p class="hero-desc">
+                La herramienta definitiva para convertir a AVIF, renombrar con IA y optimizar el SEO de tu web en
+                segundos.
+            </p>
+            <a href="https://github.com/fldsmdfr/CaesarAvif/releases/download/v0.1.0/caesaraviftauri_0.1.0_aarch64.dmg"
+                class="btn-primary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                Descargar para macOS
+            </a>
+
+            <div class="showcase">
+                <img src="assets/mockup.png" alt="CaesarAvif App Interface Mockup">
+            </div>
+        </header>
+
+        <section class="features">
+            <div class="feature-card">
+                <h3>Compresión Extrema</h3>
+                <p>Convierte a AVIF y reduce el peso de tus imágenes hasta un 90% sin perder calidad visual. Mejora la
+                    velocidad de carga de tu sitio al instante.</p>
+            </div>
+            <div class="feature-card">
+                <h3>IA de Renombrado</h3>
+                <p>Analiza el contenido de tus imágenes con GPT-4o mini y genera nombres de archivo descriptivos
+                    optimizados para buscadores.</p>
+            </div>
+            <div class="feature-card">
+                <h3>SEO Automático</h3>
+                <p>Inyecta etiquetas &lt;picture&gt;, atributos ALT/TITLE y dimensiones reales directamente en tu código
+                    HTML, Vue o React.</p>
+            </div>
+        </section>
+
+        <section class="instructions">
+            <h2>Cómo funciona</h2>
+
+            <div class="step">
+                <div class="step-content">
+                    <span class="step-num">1</span>
+                    <h3>Arrastra tus imágenes</h3>
+                    <p>Simplemente suelta tus carpetas o archivos JPG, PNG o WebP en la zona de procesamiento rápida de
+                        CaesarAvif.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-content">
+                    <span class="step-num">2</span>
+                    <h3>Configura tu estrategia</h3>
+                    <p>Activa el redimensionado masivo o el renombrado con IA. Si proporcionas una API Key de OpenAI,
+                        CaesarAvif entenderá tus imágenes.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-content">
+                    <span class="step-num">3</span>
+                    <h3>Procesa y disfruta</h3>
+                    <p>Haz clic en iniciar y observa cómo tus imágenes se optimizan y las referencias en tu código se
+                        actualizan solas.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 CaesarAvif. Creado por fldsmdfr.</p>
+        </footer>
+    </div>
+</body>
+
+</html>
